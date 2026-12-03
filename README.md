@@ -1,5 +1,10 @@
 # Open5GS Swap Events
 
+> [!NOTE]
+> Part of **TEP (Telco Exposure & Programmability)**, which exposes 5G cores to applications through standard [CAMARA](https://camaraproject.org/) APIs. Start with the **[TEP documentation](https://p-net-emerging-networks-verticals.github.io/tep-architecture/)**: what TEP is, how its repositories fit together, and how to deploy it.
+>
+> This repository records SIM and device swaps from Open5GS's subscribers, for the Open5GS element manager. See [Open5GS implementation](https://p-net-emerging-networks-verticals.github.io/tep-architecture/open5gs/).
+
 Keeps the `swap_events` collection in the Open5GS MongoDB in sync with the `subscribers` collection. Each row records the current IMSI and IMEISV of an MSISDN and when each last changed. `open5gs-em` reads it to answer the SIM-swap and device-swap checks.
 
 Every `POLL_INTERVAL` (30s by default) the service reads every subscriber, compares it with its `swap_events` row, and writes only the rows that changed. The first pass creates a row for every existing subscriber. There is no change stream and no checkpoint, so any MongoDB deployment works, standalone included.
